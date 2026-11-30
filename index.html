@@ -3,449 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Account Development Toolkit</title>
-<meta name="description" content="Lead triage tool, funnel analytics, playbook and interview prep for the Account Development Analyst role (Clinical Research Group).">
+<title>BDR Toolkit · Stefan</title>
+<meta name="description" content="Application project for a Business Development Representative role in card issuing and processing: BANT qualification desk, KPIs, outreach cadence and interview prep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="brandbar">
+<header class="hero">
   <div class="wrap">
-    <div class="brandmark">ADA Toolkit<small>by Stefan</small></div>
-    <div class="who">Application project for the Account Development Analyst role, Clinical Research Group (PPD). Personal work, not an official Thermo Fisher page.</div>
-  </div>
-</div>
-
-<header class="top">
-  <div class="wrap">
-    <span class="eyebrow">Account Development Analyst</span>
-    <h1>Fewer hours on admin, more hours with customers</h1>
-    <p>A working prototype of what I would bring to the Account Development team: a lead triage tool, RFP funnel analytics, a team playbook, and my preparation for the role.</p>
+    <nav class="navbar">
+      <a class="logo" href="#desk" data-go="desk"><span class="logo-mark">S</span><span>BDR Toolkit <small>by Stefan</small></span></a>
+      <div class="nav-links">
+        <a href="#desk" data-go="desk">Prospect Desk</a>
+        <a href="#kpis" data-go="kpis">KPIs</a>
+        <a href="#cadence" data-go="cadence">Cadence</a>
+        <a href="#prep" data-go="prep">Interview Prep</a>
+      </div>
+      <button class="btn btn-purple" data-go="desk">Launch Demo</button>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">Business Development Representative · card issuing &amp; processing</p>
+      <h1>We fill the pipeline modern payments need</h1>
+    </div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Sections">
-  <div class="wrap" role="tablist">
-    <button role="tab" data-tab="desk" aria-selected="true">Lead Desk</button>
-    <button role="tab" data-tab="analytics" aria-selected="false">Funnel Analytics</button>
-    <button role="tab" data-tab="playbook" aria-selected="false">Playbook</button>
-    <button role="tab" data-tab="prep" aria-selected="false">Interview Prep</button>
+<section class="intro">
+  <div class="wrap">
+    <p>A working prototype of how I would run the BDR role: qualify fintech and bank prospects with BANT, track the KPIs that lead to pipeline, follow a fixed outreach cadence, and hand clean opportunities to Account Executives.</p>
+    <p class="fine">Application project. Not affiliated with or endorsed by Paymentology. All companies, contacts and numbers are fictional.</p>
+  </div>
+</section>
+
+<nav class="tabs-bar" aria-label="Sections">
+  <div class="wrap tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="desk">Prospect Desk</button>
+    <button class="tab" role="tab" data-tab="kpis">KPIs</button>
+    <button class="tab" role="tab" data-tab="cadence">Cadence</button>
+    <button class="tab" role="tab" data-tab="prep">Interview Prep</button>
   </div>
 </nav>
 
-<main class="wrap">
+<main>
 
-  <!-- ===================== LEAD DESK ===================== -->
-  <div class="panel" id="desk" role="tabpanel">
-    <section class="block">
-      <h2>Lead Desk</h2>
-      <p class="lead">Every morning: which marketing leads go to an AD today, which get nurtured, and which wait. Leads are scored on four factors, the queue is sorted by score, and each lead gets a next best action and a ready hand-off note.</p>
-      <div class="demo-note">Demo data: 64 fictional companies, generated for this prototype.</div>
+<!-- PROSPECT DESK -->
+<section class="panel" id="desk" role="tabpanel">
+  <div class="wrap">
+    <h2>Prospect Desk</h2>
+    <p class="lead">Every prospect is qualified with BANT. Each letter is scored 0 to 3 as I learn more on calls. The desk tells me which prospects are ready for an Account Executive, which need one more discovery question, and which go to nurture.</p>
 
-      <div class="tiles">
-        <div class="tile"><div class="k">Active leads</div><div class="v" id="d-total">0</div><div class="s"><span id="d-dq">0</span> disqualified, hidden by default</div></div>
-        <div class="tile"><div class="k">Grade A (75+)</div><div class="v" id="d-a">0</div><div class="s">route to AD within 24h</div></div>
-        <div class="tile"><div class="k">Grade B (60 to 74)</div><div class="v" id="d-b">0</div><div class="s">targeted nurture</div></div>
-        <div class="tile"><div class="k">SLA breaches</div><div class="v" id="d-sla">0</div><div class="s">grade A, not worked in 24h</div></div>
+    <div class="stats" id="desk-stats"></div>
+
+    <details class="card rules" open>
+      <summary>How BANT is scored</summary>
+      <div class="bant-legend">
+        <div><b>B</b>udget<span>Is money set aside for a card programme, or can they get it?</span></div>
+        <div><b>A</b>uthority<span>Am I talking to the person who decides, or who can get me to them?</span></div>
+        <div><b>N</b>eed<span>Do they have a real card or processing problem we solve?</span></div>
+        <div><b>T</b>imeline<span>When do they want to launch or switch?</span></div>
       </div>
+      <p class="muted">0 unknown · 1 weak · 2 partly confirmed · 3 confirmed. <b>SQL to AE</b>: total 9 or more, with Need and Authority at 2 or higher. <b>Keep working</b>: total 5 to 8. <b>Nurture</b>: below 5 after a conversation, or Need is weak.</p>
+    </details>
 
-      <details class="q" open>
-        <summary>Scoring weights (drag to test a different model)</summary>
-        <div class="a">
-          <div class="weights">
-            <label>Company fit <span class="sub">type of sponsor, region</span><input type="range" name="fit" min="0" max="50" value="30"><output id="w-fit">30</output></label>
-            <label>Pipeline &amp; funding <span class="sub">trial phase, recent raise</span><input type="range" name="pipeline" min="0" max="50" value="25"><output id="w-pipeline">25</output></label>
-            <label>Intent <span class="sub">lead source</span><input type="range" name="intent" min="0" max="50" value="25"><output id="w-intent">25</output></label>
-            <label>Engagement <span class="sub">recency, email, contacts</span><input type="range" name="engagement" min="0" max="50" value="20"><output id="w-engagement">20</output></label>
-          </div>
-          <p class="muted" style="margin-top:10px">Score = weighted average of the four factors, 0 to 100. Emerging biotech with a recent funding round and an active Phase I or II program scores highest on fit, because these sponsors outsource most of their development. An RFI form is the strongest intent signal, a content download the weakest. The score rates the prospect, not the status: a disqualified lead keeps its score but shows "DQ" and leaves the active queue. <a href="#score-guide">Full explanation below.</a> <button class="btn small" id="w-reset">Reset weights</button></p>
-        </div>
-      </details>
+    <div class="filters">
+      <input id="f-q" type="search" placeholder="Search company, segment, region…" aria-label="Search">
+      <select id="f-status" aria-label="Status"><option value="">All statuses</option><option>SQL ready</option><option>Keep working</option><option>Nurture</option><option>Not qualified yet</option></select>
+      <select id="f-segment" aria-label="Segment"><option value="">All segments</option></select>
+      <select id="f-region" aria-label="Region"><option value="">All regions</option></select>
+      <button class="btn btn-ghost" id="export">Export CSV</button>
+    </div>
+    <p class="muted" id="desk-count"></p>
 
-      <div class="toolbar" style="margin-top:14px">
-        <input type="search" id="f-q" placeholder="Search company, area, service..." aria-label="Search leads">
-        <select id="f-grade" aria-label="Grade"><option value="">All grades</option><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option><option value="DQ">Disqualified</option><option value="SLA">SLA breaches</option></select>
-        <select id="f-stage" aria-label="Stage"><option value="active" selected>Active (hide DQ)</option><option value="">All stages</option></select>
-        <select id="f-region" aria-label="Region"><option value="">All regions</option></select>
-        <select id="f-source" aria-label="Source"><option value="">All sources</option></select>
-        <button class="btn" id="export">Export CSV</button>
-      </div>
-      <p class="muted" id="d-count" style="margin:0 0 8px"></p>
-
-      <div class="desk">
-        <div class="table-wrap">
-          <table id="lead-table">
-            <thead><tr>
-              <th data-sort="company">Company</th><th data-sort="score" class="num">Score</th><th>Grade</th><th data-sort="stage">Stage</th>
-              <th data-sort="type">Type</th><th data-sort="area">Area</th><th data-sort="phase">Phase</th><th data-sort="source">Source</th><th data-sort="last" class="num">Last touch</th>
-            </tr></thead>
-            <tbody id="lead-body"></tbody>
-          </table>
-        </div>
-        <aside class="card detail" id="detail" aria-live="polite"></aside>
-      </div>
-    </section>
-    <section class="block" id="score-guide">
-      <h2>How the score works</h2>
-      <p class="lead">Each lead gets four sub-scores from 0 to 100. The sliders above set how much each one counts, and the final score is their weighted average. Here is what each factor means, why it matters for a CRO, and exactly how it is calculated.</p>
-
-      <div class="grid guide4">
-        <div class="card">
-          <span class="label">Company fit</span>
-          <p><b>Question:</b> is this the kind of company that buys CRO services?</p>
-          <p><b>Why it matters:</b> small biotechs have no big internal clinical teams, so they outsource most development to a CRO. Large pharma does more in-house and buys through big framework deals. Universities have small budgets.</p>
-          <div class="table-wrap" style="margin-top:8px"><table>
-            <thead><tr><th>Company type</th><th class="num">Points</th></tr></thead>
-            <tbody>
-              <tr><td>Emerging biotech</td><td class="num">100</td></tr>
-              <tr><td>Mid-size biopharma</td><td class="num">90</td></tr>
-              <tr><td>Large pharma</td><td class="num">60</td></tr>
-              <tr><td>Medical device</td><td class="num">50</td></tr>
-              <tr><td>Academic / NIH</td><td class="num">30</td></tr>
-            </tbody></table></div>
-          <p class="muted">80% company type + 20% region (North America and Europe 100, APAC 80, LATAM 70).</p>
-        </div>
-
-        <div class="card">
-          <span class="label">Pipeline &amp; funding</span>
-          <p><b>Question:</b> do they have a trial coming up, and the money to run it?</p>
-          <p><b>Why it matters:</b> CROs are hired per study. A drug moving from Phase I to Phase II needs a new, bigger trial. A fresh funding round (Series A, B, C or IPO) is usually spent on exactly that, often within 6 to 18 months.</p>
-          <div class="table-wrap" style="margin-top:8px"><table>
-            <thead><tr><th>Trial phase</th><th class="num">Points</th></tr></thead>
-            <tbody>
-              <tr><td>Phase II (efficacy, dose)</td><td class="num">100</td></tr>
-              <tr><td>Phase III (large confirmation)</td><td class="num">90</td></tr>
-              <tr><td>Phase I (first in human)</td><td class="num">80</td></tr>
-              <tr><td>Preclinical (lab, animal)</td><td class="num">50</td></tr>
-            </tbody></table></div>
-          <p class="muted">60% trial phase + 40% funding (raised in the last 12 months 100, no recent round 30).</p>
-        </div>
-
-        <div class="card">
-          <span class="label">Intent</span>
-          <p><b>Question:</b> how strongly did they signal that they want to buy?</p>
-          <p><b>Why it matters:</b> the lead source shows intent. Someone who fills in a request-for-information form is asking for a proposal. Someone who downloads a brochure may only be reading.</p>
-          <div class="table-wrap" style="margin-top:8px"><table>
-            <thead><tr><th>Lead source</th><th class="num">Points</th></tr></thead>
-            <tbody>
-              <tr><td>RFI form (asked us for information)</td><td class="num">100</td></tr>
-              <tr><td>Referral (recommended by a client)</td><td class="num">90</td></tr>
-              <tr><td>Conference (met at our booth)</td><td class="num">60</td></tr>
-              <tr><td>Webinar (attended our session)</td><td class="num">60</td></tr>
-              <tr><td>AD outbound (we contacted them)</td><td class="num">40</td></tr>
-              <tr><td>Content download (white paper, brochure)</td><td class="num">35</td></tr>
-            </tbody></table></div>
-        </div>
-
-        <div class="card">
-          <span class="label">Engagement</span>
-          <p><b>Question:</b> are they actively talking to us right now?</p>
-          <p><b>Why it matters:</b> a perfect-fit company that went silent two months ago is less urgent than one that replied yesterday. Several people engaging from the same company means a buying team is forming.</p>
-          <div class="table-wrap" style="margin-top:8px"><table>
-            <thead><tr><th>Part</th><th>How it scores</th></tr></thead>
-            <tbody>
-              <tr><td>Recency (50%)</td><td>Last touch within 7 days 100, 30 days 60, 60 days 30, older 10</td></tr>
-              <tr><td>Email (30%)</td><td>Replied 100, clicked 67, opened 33, nothing 0</td></tr>
-              <tr><td>Contacts (20%)</td><td>4+ people 100, 3 people 67, 2 people 33, 1 person 0</td></tr>
-            </tbody></table></div>
-        </div>
-      </div>
-
-      <div class="grid" style="margin-top:14px">
-        <div class="card"><span class="label">Grades</span><ul>
-          <li><span class="chip g-A">A</span> 75+: send to an AD within 24 hours</li>
-          <li><span class="chip g-B">B</span> 60 to 74: targeted nurture (case study, webinar recording, follow-up in 3 days)</li>
-          <li><span class="chip g-C">C</span> under 60: stays in marketing nurture, re-scored monthly</li>
-          <li><span class="chip g-DQ">DQ</span> disqualified: keeps its score, but leaves the active queue</li>
-        </ul></div>
-        <div class="card"><span class="label">Stages</span><ul>
-          <li><b>New:</b> created, not yet contacted</li>
-          <li><b>Working:</b> analyst researching and reaching out</li>
-          <li><b>MQL:</b> marketing qualified, right profile and real interest</li>
-          <li><b>SQL:</b> sales qualified, an AD accepted it and owns it</li>
-          <li><b>RFP:</b> the prospect asked for a proposal</li>
-        </ul></div>
-        <div class="card"><span class="label">Other terms</span><ul>
-          <li><b>SLA breach:</b> a grade A lead still New or Working with no contact for over 24 hours</li>
-          <li><b>DQ reason:</b> why a lead was closed, for example another CRO, in-house team, no budget, duplicate</li>
-          <li><b>Next best action:</b> the rule-based step for each lead, from its grade, stage and source</li>
-          <li><b>Hand-off note:</b> the summary an AD gets so they don't have to redo the research</li>
-        </ul></div>
-      </div>
-
-      <div class="callout"><b>Worked example:</b> an emerging biotech in Europe (fit 100) in Phase II with a Series B last spring (pipeline 100) that filled in an RFI form (intent 100), last contacted 10 days ago with one opened email and one contact (engagement: 60 × 0.5 + 33 × 0.3 + 0 × 0.2 = 40). With default weights: (100 × 30 + 100 × 25 + 100 × 25 + 40 × 20) ÷ 100 = <b>88, grade A</b>. Route it to an AD today.</div>
-    </section>
-  </div>
-
-  <!-- ===================== ANALYTICS ===================== -->
-  <div class="panel" id="analytics" role="tabpanel" hidden>
-    <section class="block">
-      <h2>RFP Funnel Analytics</h2>
-      <p class="lead">The reporting side of the role: where leads come from, where they stall, and what to do about it. Everything below is calculated live from the Lead Desk data, including the insights and the weekly report.</p>
-      <div class="demo-note">Demo data: fictional leads, same dataset as the Lead Desk.</div>
-
-      <div class="tiles">
-        <div class="tile"><div class="k">Leads</div><div class="v" id="k-leads">0</div><div class="s">last 13 weeks</div></div>
-        <div class="tile"><div class="k">Lead to MQL</div><div class="v" id="k-mql">0</div><div class="s">marketing qualified</div></div>
-        <div class="tile"><div class="k">MQL to SQL</div><div class="v" id="k-sql">0</div><div class="s">accepted by sales</div></div>
-        <div class="tile"><div class="k">RFPs</div><div class="v" id="k-rfp">0</div><div class="s">requests for proposal</div></div>
-        <div class="tile"><div class="k">Median response</div><div class="v" id="k-resp">0</div><div class="s">time to first touch</div></div>
-      </div>
-
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-        <div class="card chart-card">
-          <h3>Lead to RFP funnel</h3>
-          <p class="muted">Leads reaching each stage. The % is conversion from the previous stage.</p>
-          <div class="funnel" id="funnel"></div>
-        </div>
-        <div class="card chart-card">
-          <h3>SQL conversion by lead source</h3>
-          <p class="muted">Share of each source's leads accepted by sales.</p>
-          <div class="hbar" id="src-bars"></div>
-        </div>
-      </div>
-
-      <div class="card chart-card" style="margin-top:14px">
-        <h3>New leads per week</h3>
-        <p class="muted">Last 13 weeks. Hover for values.</p>
-        <svg class="line" id="trend" role="img" aria-label="New leads per week, last 13 weeks"></svg>
-      </div>
-
-      <div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-        <div class="card">
-          <h3>What the data says</h3>
-          <ul class="insights" id="insights"></ul>
-        </div>
-        <div class="card">
-          <h3>Source table</h3>
-          <div class="table-wrap" style="border:0">
-            <table><thead><tr><th>Source</th><th class="num">Leads</th><th class="num">SQL</th><th class="num">SQL %</th><th class="num">RFP</th><th class="num">Avg score</th></tr></thead>
-            <tbody id="src-table"></tbody></table>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <h3 style="margin:0">Weekly report, auto-generated</h3>
-          <button class="btn primary" id="copy-report">Copy report</button>
-        </div>
-        <p class="muted">Same format every week, so managers can compare weeks at a glance. Paste into email or Teams.</p>
-        <textarea class="report" id="report" aria-label="Weekly report" readonly></textarea>
-      </div>
-    </section>
-  </div>
-
-  <!-- ===================== PLAYBOOK ===================== -->
-  <div class="panel" id="playbook" role="tabpanel" hidden>
-    <section class="block">
-      <h2>Account Development Playbook</h2>
-      <p class="lead">One shared set of rules, so every lead is handled the same way, reports stay comparable, and new hires get productive fast. This is the organisation side of the role: tool training, onboarding and reporting protocols.</p>
-
-      <h3>Lead stages and exit criteria</h3>
-      <div class="stages">
-        <div class="stage"><div class="n">1</div><h3>New</h3><p class="muted">Lead created from marketing or research. Scored automatically.</p><p><b>Exit:</b> first touch logged.</p></div>
-        <div class="stage"><div class="n">2</div><h3>Working</h3><p class="muted">Analyst researching and making contact.</p><p><b>Exit:</b> fit confirmed and a reply or meeting interest.</p></div>
-        <div class="stage"><div class="n">3</div><h3>MQL</h3><p class="muted">Marketing qualified: right profile, real interest.</p><p><b>Exit:</b> need, timing and service line identified.</p></div>
-        <div class="stage"><div class="n">4</div><h3>SQL</h3><p class="muted">AD accepts the hand-off and owns the relationship.</p><p><b>Exit:</b> RFP or RFI received.</p></div>
-        <div class="stage"><div class="n">5</div><h3>RFP</h3><p class="muted">Proposal in progress with Business Development.</p><p><b>Exit:</b> awarded, lost or withdrawn.</p></div>
-      </div>
-
-      <div class="grid" style="margin-top:14px">
-        <div class="card"><span class="label">Response SLAs</span><ul>
-          <li>RFI form or referral: first response within <b>4 business hours</b></li>
-          <li>Grade A lead: to an AD within <b>24 hours</b></li>
-          <li>Grade B lead: first nurture touch within <b>3 business days</b></li>
-          <li>Grade C lead: marketing nurture, re-score monthly</li>
-        </ul></div>
-        <div class="card"><span class="label">CRM hygiene rules</span><ul>
-          <li>Every touch logged the same day (call, email, meeting)</li>
-          <li>Required fields before hand-off: service line, phase, area, region, next step, next step date</li>
-          <li>One account, one owner. Search before creating to avoid duplicates</li>
-          <li>Disqualify with a reason code (no budget, in-house, competitor locked, wrong fit)</li>
-          <li>Friday: 15-minute data check before the weekly report</li>
-        </ul></div>
-        <div class="card"><span class="label">Hand-off standard</span><ul>
-          <li>Who: contact, role, others engaged</li>
-          <li>What: trial phase, area, service interest</li>
-          <li>Why now: funding, new trial, RFI, event</li>
-          <li>Next step agreed with the prospect</li>
-          <li>Warm intro by email, AD in copy</li>
-        </ul></div>
-      </div>
-
-      <h3 style="margin-top:24px">Prospect research checklist</h3>
-      <ol class="steps">
-        <li><b>Pipeline:</b> company website pipeline page and ClinicalTrials.gov (registered trials, phase, start dates, countries).</li>
-        <li><b>Funding:</b> press releases and financing news. A new round often means a new trial within 6 to 18 months.</li>
-        <li><b>People:</b> LinkedIn for the decision makers (VP Clinical Operations, Head of Outsourcing, CMO) and recent hires in clinical roles.</li>
-        <li><b>Signals:</b> conference posters, regulatory designations (orphan, fast track), partnership announcements.</li>
-        <li><b>History:</b> CRM check for past contact, earlier proposals or existing work with any Thermo Fisher business.</li>
-      </ol>
-
-      <h3 style="margin-top:24px">New hire onboarding plan (AD team)</h3>
-      <div class="grid">
-        <div class="card"><span class="label">Week 1: tools</span><ul><li>CRM and sales automation set-up, views and dashboards</li><li>Lead stages, SLAs and this playbook</li><li>Shadow lead triage for two mornings</li></ul></div>
-        <div class="card"><span class="label">Week 2: offer</span><ul><li>CRO services overview: clinical, regulatory, preclinical, data, labs</li><li>Therapeutic area one-pagers</li><li>Listen to 3 discovery calls</li></ul></div>
-        <div class="card"><span class="label">Week 3: practice</span><ul><li>Research 10 accounts with the checklist</li><li>Write 5 hand-off notes, reviewed by a peer</li><li>First outreach sequence live</li></ul></div>
-        <div class="card"><span class="label">Week 4: own it</span><ul><li>Own a small territory or lead queue</li><li>First weekly report</li><li>30-day check-in: what is unclear, what to fix in the playbook</li></ul></div>
-      </div>
-
-      <h3 style="margin-top:24px">Outreach templates</h3>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="margin:0">Webinar follow-up</span><button class="btn small" data-copy="t1">Copy</button></div>
-<pre class="tpl" id="t1">Subject: Recording + one idea for your [Phase] program
-
-Hi [Name],
-
-Thanks for joining our session on [topic]. Here is the recording: [link].
-
-Given [Company]'s [Phase] work in [area], the part on [specific point] may be most relevant. We recently supported a similar sponsor with [short outcome].
-
-Would a 20-minute call with our [area] team be useful in the next two weeks?
-
-Best,
-[Signature]</pre>
-        </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="margin:0">Funding trigger</span><button class="btn small" data-copy="t2">Copy</button></div>
-<pre class="tpl" id="t2">Subject: Congratulations on the [Round]
-
-Hi [Name],
-
-Congratulations on closing the [Round]. Many teams at this stage start planning the next study and its outsourcing model.
-
-We support emerging biotechs from IND-enabling work through Phase III, including [service line]. If useful, I can share how others in [area] have structured their first CRO partnership.
-
-Open to a short call?
-
-Best,
-[Signature]</pre>
-        </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="margin:0">Re-engage a stalled MQL</span><button class="btn small" data-copy="t3">Copy</button></div>
-<pre class="tpl" id="t3">Subject: Still planning [study / milestone]?
-
-Hi [Name],
-
-We spoke in [month] about [topic]. I saw [new trial registration / news] and wanted to check whether timelines have moved.
-
-If now is not the right time, just say so and I will follow up next quarter.
-
-Best,
-[Signature]</pre>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ===================== PREP ===================== -->
-  <div class="panel" id="prep" role="tabpanel" hidden>
-    <section class="block">
-      <h2>Interview Prep</h2>
-      <p class="lead">The role, the company, the industry, my stories, and my plan. The table below maps each line of the job description to something on this site.</p>
-
+    <div class="desk-grid">
       <div class="table-wrap">
-        <table class="map">
-          <thead><tr><th>Job description</th><th>What I built or would do</th></tr></thead>
-          <tbody>
-            <tr><td>Manage marketing-generated leads and follow up</td><td>Lead Desk: scoring, grades, SLA flags, next best action for each lead.</td></tr>
-            <tr><td>Create demand generation leads</td><td>Prospect research checklist (pipeline, funding, people, signals) and the funding trigger template.</td></tr>
-            <tr><td>Maintain corporate reporting protocols, support analytics</td><td>Funnel Analytics with computed insights and a weekly report in a fixed format.</td></tr>
-            <tr><td>Tool usage trainer and new hire onboarding</td><td>Playbook: stage definitions, CRM hygiene rules and a 4-week onboarding plan.</td></tr>
-            <tr><td>Strategic plans to drive RFP volume</td><td>Source and area analysis shows where RFPs come from, so effort goes to the channels that convert.</td></tr>
-            <tr><td>Hand-off the relationship internally</td><td>Auto-generated hand-off note with "why now", score breakdown and suggested angle.</td></tr>
-            <tr><td>Collaborate with Marketing on webinars and campaigns</td><td>Webinar follow-up template, source performance feedback for Marketing.</td></tr>
-          </tbody>
+        <table class="prospects">
+          <thead><tr><th>Company</th><th>BANT</th><th class="r">Score</th><th>Status</th><th>Stage</th><th>Segment</th></tr></thead>
+          <tbody id="p-body"></tbody>
         </table>
       </div>
-
-      <h3 style="margin-top:24px">Know the company</h3>
-      <div class="grid">
-        <div class="card"><span class="label">Thermo Fisher Scientific</span><p>World leader in serving science, with 100,000+ colleagues. Mission: enable customers to make the world healthier, cleaner and safer. Values: Integrity, Intensity, Innovation, Involvement (the 4i).</p></div>
-        <div class="card"><span class="label">PPD</span><p>Global CRO founded in 1985, acquired by Thermo Fisher in December 2021. Now the clinical research business of Thermo Fisher, part of the Clinical Research Group (CRG).</p></div>
-        <div class="card"><span class="label">CRG services</span><ul><li>Clinical development, Phase I to IV</li><li>Regulatory affairs</li><li>Preclinical studies</li><li>Data management and biostatistics</li><li>Laboratory services (central, bioanalytical, vaccine)</li><li>Functional service provision (FSP)</li></ul></div>
-        <div class="card"><span class="label">Competitors</span><ul><li>Full-service CROs: IQVIA, ICON, Parexel, Syneos Health, Fortrea</li><li>Biotech focused: Medpace</li><li>Preclinical: Charles River</li></ul><p class="muted">Edge to mention: one partner from molecule to market, including Thermo Fisher's labs, manufacturing and clinical supply.</p></div>
-      </div>
-
-      <h3 style="margin-top:24px">CRO vocabulary</h3>
-      <div class="grid">
-        <div class="card"><p><b>Sponsor:</b> the pharma or biotech company paying for the trial.</p><p><b>RFI / RFP:</b> request for information / proposal. The RFP is the start of a bid.</p><p><b>Bid defense:</b> the meeting where the CRO presents its proposal to the sponsor.</p></div>
-        <div class="card"><p><b>CDA / MSA:</b> confidentiality agreement / master services agreement.</p><p><b>FSP vs full service:</b> CRO provides staff for specific functions, or runs the whole trial.</p><p><b>IND:</b> the filing needed to start human trials in the US.</p></div>
-        <div class="card"><p><b>MQL / SQL:</b> marketing / sales qualified lead.</p><p><b>Emerging biopharma:</b> small biotechs with no big internal teams, who outsource most development. A key target group.</p><p><b>Phases:</b> I safety, II efficacy and dose, III large confirmation, IV after approval.</p></div>
-      </div>
-
-      <h3 style="margin-top:24px">Likely questions</h3>
-      <details class="q"><summary>Why this role, and why a CRO?<span class="tag">Motivation</span></summary><div class="a">
-        <p>I like the commercial side when it is backed by data: finding the right customers, measuring what works, making the team more effective. At a CRO that work helps get new medicines to patients faster, which makes the numbers matter more. Thermo Fisher's mission (healthier, cleaner, safer) is a clear reason to show up.</p>
-      </div></details>
-      <details class="q"><summary>You have 50 new leads on Monday. How do you prioritise?<span class="tag">Lead mgmt</span></summary><div class="a">
-        <p>Score them on fit, pipeline, intent and engagement (exactly what the Lead Desk does). RFIs and referrals first, within hours. Grade A to the ADs the same day with a hand-off note. Grade B into targeted nurture. Grade C stays with Marketing. Then I check the SLA list at the end of the day.</p>
-      </div></details>
-      <details class="q"><summary>How would you research a prospective client?<span class="tag">Demand gen</span></summary><div class="a">
-        <p>Pipeline page and ClinicalTrials.gov for phase and timing, funding news, LinkedIn for decision makers, CRM history. I look for a "why now": a new round, a trial moving to the next phase, a regulatory designation.</p>
-      </div></details>
-      <details class="q"><summary>What makes a good hand-off to an AD?<span class="tag">Collaboration</span></summary><div class="a">
-        <p>The AD should not need to redo my research. Who, what, why now, what was agreed with the prospect, and a warm intro. The Lead Desk generates this note automatically.</p>
-      </div></details>
-      <details class="q"><summary>How would you train the team on a new tool?<span class="tag">Training</span></summary><div class="a">
-        <p>Short sessions built on real daily tasks, a one-page cheat sheet, a shared playbook, and office hours in the first weeks. Then I measure adoption (fields filled, reports used) and fix what people struggle with.</p>
-      </div></details>
-      <details class="q"><summary>Which metrics would you report weekly?<span class="tag">Reporting</span></summary><div class="a">
-        <p>Lead volume by source, conversion at each stage (lead to MQL, MQL to SQL, SQL to RFP), response time against SLA, RFP count, and stalled leads. Always the same format, so trends are visible.</p>
-      </div></details>
-      <details class="q"><summary>Excel or CRM skills?<span class="tag">Tools</span></summary><div class="a">
-        <p>Pivot tables, XLOOKUP / VLOOKUP, conditional formatting, data cleaning, charts for reports. In CRM: views, dashboards, data hygiene. This site is the proof that I can turn messy data into a clear tool.</p>
-      </div></details>
-
-      <h3 style="margin-top:24px">My stories (STAR)</h3>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-        <div class="card"><span class="label">Analytics that drove action</span><div class="star">
-          <div><b>S</b> Dead stock was locking up working capital and hurting margin (Glovo).</div>
-          <div><b>T</b> Find and fix underperformers without hurting availability.</div>
-          <div><b>A</b> Built a recurring slow-mover audit and flagged 62 zero and slow-moving SKUs for targeted clearance.</div>
-          <div><b>R</b> Zero-movers from 10.32% to 9.66%, waste from 2.8% to 1.7%, in-stock above 92.5%.</div>
-          <div><b>Link</b> Same discipline as cleaning a lead queue: rank, act, measure, repeat.</div>
-        </div></div>
-        <div class="card"><span class="label">Structured market research</span><div class="star">
-          <div><b>S</b> Prices were set without a clear view of the market.</div>
-          <div><b>T</b> Benchmark the range against market leaders like Maxi.</div>
-          <div><b>A</b> Indexed 236 top products, found 96 priced below what the market would accept.</div>
-          <div><b>R</b> Repriced them; category margin from 30.85% to 31.22% with no drop in volume.</div>
-          <div><b>Link</b> The same research skills find and qualify prospects.</div>
-        </div></div>
-        <div class="card"><span class="label">Training or teamwork (add yours)</span><div class="star">
-          <div><b>S</b> A time I taught colleagues a tool or process.</div>
-          <div><b>T</b> What needed to change.</div>
-          <div><b>A</b> How I made it simple: guide, sessions, follow-up.</div>
-          <div><b>R</b> Adoption or time saved, with a number.</div>
-        </div></div>
-      </div>
-
-      <h3 style="margin-top:24px">30 / 60 / 90 days</h3>
-      <div class="grid">
-        <div class="card"><span class="label">First 30: learn</span><ul><li>CRM, automation tools and reporting protocols</li><li>CRG service lines and therapeutic areas</li><li>Shadow ADs on calls and hand-offs</li><li>Take over the daily lead queue</li></ul></div>
-        <div class="card"><span class="label">Days 31 to 60: improve</span><ul><li>Meet response SLAs every week</li><li>Agree the scoring and hand-off format with ADs</li><li>First demand generation lists from research</li><li>Own the weekly report</li></ul></div>
-        <div class="card"><span class="label">Days 61 to 90: grow</span><ul><li>Source and area analysis with Marketing</li><li>Propose one campaign to lift RFP volume</li><li>Run tool training for a new hire</li><li>Review: what moved, what is next</li></ul></div>
-      </div>
-
-      <h3 style="margin-top:24px">Questions to ask them</h3>
-      <div class="card"><ul>
-        <li>How many ADs would I support, and how is work split between analysts and ADs today?</li>
-        <li>Which CRM and sales automation tools does the team use, and where does the data quality hurt most?</li>
-        <li>How are leads scored and handed off today? Is there an agreed definition of MQL and SQL?</li>
-        <li>Which lead sources produce the most RFPs, and which does the team wish worked better?</li>
-        <li>What would make you say after six months that this hire was a success?</li>
-        <li>How does the role grow: toward AD, marketing operations, or sales analytics?</li>
-      </ul></div>
-    </section>
+      <aside class="card detail" id="detail"></aside>
+    </div>
   </div>
+</section>
+
+<!-- KPIS -->
+<section class="panel" id="kpis" role="tabpanel" hidden>
+  <div class="wrap">
+    <h2>KPIs I would track</h2>
+    <p class="lead">A BDR is measured on pipeline, but pipeline comes from activity and conversion. I track all three every week so I know what to fix: more activity, better messaging, or better qualification.</p>
+
+    <div class="kpi-groups">
+      <div class="card">
+        <span class="pill">Activity</span>
+        <h3>Am I doing enough?</h3>
+        <ul><li>Calls, emails, LinkedIn touches per day</li><li>New accounts added to sequences</li><li>Accounts researched</li></ul>
+      </div>
+      <div class="card">
+        <span class="pill">Conversion</span>
+        <h3>Is my outreach working?</h3>
+        <ul><li>Connect and reply rate</li><li>Conversation to meeting rate</li><li>Meeting show rate</li></ul>
+      </div>
+      <div class="card">
+        <span class="pill pill-hot">Outcome</span>
+        <h3>Am I building pipeline?</h3>
+        <ul><li>Meetings held</li><li>SQLs accepted by AEs</li><li>Pipeline value created</li></ul>
+      </div>
+    </div>
+
+    <h3 class="sub">This week vs target</h3>
+    <div class="scorecard" id="scorecard"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Funnel, last 10 weeks</h3>
+        <p class="muted">From every touch to an SQL accepted by an AE</p>
+        <div id="funnel"></div>
+      </div>
+      <div class="card">
+        <h3>Meetings held per week</h3>
+        <p class="muted">Dashed line: weekly target</p>
+        <div class="chart" id="trend"></div>
+      </div>
+    </div>
+
+    <div class="card calc">
+      <h3>Reverse funnel calculator</h3>
+      <p class="muted">Start from the SQL target and work back to daily activity. Change any number.</p>
+      <div class="calc-grid">
+        <label>SQLs per month<input type="number" id="c-sql" min="1" value="8"></label>
+        <label>Meeting held → SQL<span class="inp-pct"><input type="number" id="c-r1" min="1" max="100" value="50">%</span></label>
+        <label>Meeting show rate<span class="inp-pct"><input type="number" id="c-r2" min="1" max="100" value="80">%</span></label>
+        <label>Conversation → meeting<span class="inp-pct"><input type="number" id="c-r3" min="1" max="100" value="25">%</span></label>
+        <label>Touch → conversation<span class="inp-pct"><input type="number" id="c-r4" min="1" max="100" value="5">%</span></label>
+        <label>Working days per month<input type="number" id="c-days" min="1" value="21"></label>
+      </div>
+      <div class="calc-out" id="calc-out"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CADENCE -->
+<section class="panel" id="cadence" role="tabpanel" hidden>
+  <div class="wrap">
+    <h2>Outreach cadence</h2>
+    <p class="lead">Every new account goes into the same 15-day, 9-touch sequence across email, phone and LinkedIn. It stops the moment the prospect replies, and every touch is logged in the CRM.</p>
+
+    <div class="timeline" id="timeline"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>My day</h3>
+        <table class="plain">
+          <tr><td>08:30</td><td>Check replies, update CRM, plan the day</td></tr>
+          <tr><td>09:00</td><td>Research 10 new accounts and add them to the sequence</td></tr>
+          <tr><td>10:00</td><td>Call block 1 (no meetings, no email)</td></tr>
+          <tr><td>11:30</td><td>Personalised emails and LinkedIn touches</td></tr>
+          <tr><td>14:00</td><td>Call block 2, other time zones</td></tr>
+          <tr><td>16:00</td><td>Discovery calls and meeting prep</td></tr>
+          <tr><td>17:00</td><td>Hand-off notes to AEs, CRM clean-up</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>My week</h3>
+        <table class="plain">
+          <tr><td>Monday</td><td>Pipeline review with my manager: last week's numbers vs target</td></tr>
+          <tr><td>Daily</td><td>Activity and replies check at the end of the day</td></tr>
+          <tr><td>Wednesday</td><td>Sync with AEs: feedback on the meetings I booked</td></tr>
+          <tr><td>Thursday</td><td>Test one new message or subject line (A/B)</td></tr>
+          <tr><td>Friday</td><td>Weekly KPI report and plan target accounts for next week</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sub">Who I target</h3>
+    <div class="grid-3">
+      <div class="card"><span class="pill">Persona</span><h3>Head of Payments / Cards</h3><p class="muted">Cares about uptime, authorisation rates, fraud and launching new card features fast.</p></div>
+      <div class="card"><span class="pill">Persona</span><h3>CPO / Product lead</h3><p class="muted">Cares about time to market, card controls for users, and entering new countries.</p></div>
+      <div class="card"><span class="pill">Persona</span><h3>CEO / Founder</h3><p class="muted">Cares about cost per card, scaling without rebuilding, and not getting stuck with one vendor.</p></div>
+    </div>
+
+    <h3 class="sub">Templates</h3>
+    <div class="templates" id="templates"></div>
+  </div>
+</section>
+
+<!-- PREP -->
+<section class="panel" id="prep" role="tabpanel" hidden>
+  <div class="wrap">
+    <h2>Interview prep</h2>
+    <p class="lead">What I learned about the business, how I would sell it, and how I would ramp up.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>The business in short</h3>
+        <p>Paymentology describes itself as a global card issuing and processing platform. It helps fintechs, digital banks and financial institutions launch, run and scale card programmes in any market, without rebuilding when they scale or pivot.</p>
+        <h4>What that means for a BDR</h4>
+        <ul>
+          <li>The buyer is a business that wants to give its customers a card: a neobank, a fintech app, a bank modernising old systems.</li>
+          <li>Deals are technical and long, so the BDR's job is to find the right companies at the right moment and book a qualified first meeting.</li>
+          <li>Good triggers: funding round, new market launch, new banking licence, hiring for payments roles, problems with the current processor.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ideal customer profile</h3>
+        <table class="plain">
+          <tr><td>Who</td><td>Neobanks, fintech apps, expense management, payroll, crypto, remittance, banks</td></tr>
+          <tr><td>Size</td><td>Funded, with a product live or launching in the next 6 to 12 months</td></tr>
+          <tr><td>Situation</td><td>Launching a first card, switching processor, or expanding to new countries</td></tr>
+          <tr><td>Signals</td><td>Funding news, job ads for payments roles, new licence, partnership announcements</td></tr>
+          <tr><td>Bad fit</td><td>No product yet, no funding, or just collecting information</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sub">Likely questions and my answer plan</h3>
+    <div class="qa" id="qa"></div>
+
+    <h3 class="sub">First 90 days</h3>
+    <div class="plan">
+      <div class="card"><span class="pill">Days 1 to 30</span><h3>Learn</h3><ul><li>Product, pricing basics and customer stories</li><li>Shadow AEs on discovery calls</li><li>Build my first 200 target accounts</li><li>Hit activity targets from week 3</li></ul></div>
+      <div class="card"><span class="pill">Days 31 to 60</span><h3>Book</h3><ul><li>Full activity targets</li><li>First meetings and SQLs accepted by AEs</li><li>A/B test subject lines and openers</li><li>Weekly feedback loop with AEs</li></ul></div>
+      <div class="card"><span class="pill pill-hot">Days 61 to 90</span><h3>Hit target</h3><ul><li>Monthly SQL target</li><li>Show rate above 80%</li><li>Share what works with the team</li><li>Own one segment or region</li></ul></div>
+    </div>
+
+    <h3 class="sub">Questions I would ask them</h3>
+    <div class="card">
+      <ol class="asks">
+        <li>What does a great first 90 days look like for a new BDR here?</li>
+        <li>How are SQLs defined, and who decides if a meeting is accepted?</li>
+        <li>Which segments and regions bring the best pipeline today?</li>
+        <li>How do BDRs and AEs work together, and how is the split decided?</li>
+        <li>What does the path from BDR to AE look like?</li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<footer><div class="wrap">Built by Stefan as part of an application. All leads, companies and metrics on this site are fictional demo data.</div></footer>
+<footer>
+  <div class="wrap">Built by Stefan as part of an application. Not affiliated with Paymentology. All prospects and metrics are fictional demo data.</div>
+</footer>
 
+<div class="tooltip" id="tooltip" role="status"></div>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>

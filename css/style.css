@@ -269,3 +269,5 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   .fun-row { grid-template-columns: 110px 1fr 54px; }
   .intro p { font-size: 1rem; }
 }
+.pitch p { font-size: 1.12rem; line-height: 1.6; margin: 0; }
+.pitch { border-left: 4px solid var(--purple-hi); }

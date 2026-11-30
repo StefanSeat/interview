@@ -320,17 +320,4 @@
       setTimeout(function () { e.target.textContent = "Copy"; }, 1500);
     });
   });
-
-  /* ---------- interview prep ---------- */
-  var QA = [
-    ["Why do you want to be a BDR here?", "Payments is a big, growing market, and card issuing touches almost every fintech. I like a role with clear numbers where my effort shows up directly in pipeline, and I want to learn a technical product well enough to sell it."],
-    ["How would you qualify a prospect?", "BANT, as on the Prospect Desk. I start with Need, because without a real problem nothing else matters. Then Authority and Timeline. Budget often comes last in a first call. I only hand over when Need and Authority are confirmed."],
-    ["What KPIs would you track?", "Activity (calls, emails, LinkedIn), conversion (connect rate, conversation to meeting, show rate) and outcomes (meetings held, SQLs accepted, pipeline). If outcomes are low I check conversion first, then activity."],
-    ["How do you handle rejection?", "I treat it as data. If a message gets no replies after 50 sends I change it. A clear no is better than a maybe, it frees time for the next account."],
-    ["Pitch Paymentology to me in 30 seconds.", "If you want to give your customers a card, you need someone to issue and process it. Paymentology is that platform, in any market. You can launch faster, enter new countries without rebuilding, and keep control of your card programme as you grow."],
-    ["A prospect says: we're happy with our current processor.", "Good, that means cards matter to you. Most teams we talk to were happy too, until they wanted to launch in a new country or add a new feature quickly. If that happens, would you want to know your options?"]
-  ];
-  document.getElementById("qa").innerHTML = QA.map(function (q) {
-    return "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>";
-  }).join("");
 })();
